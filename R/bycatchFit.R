@@ -113,6 +113,7 @@ bycatchFit<-function(
   trueCols = NULL,
   reportType = "html"
 ){
+  require(MuMIn) # must be in main environment for lookup to work in dredge
   #unpack setup obj
   obsdat<-logdat<-yearVar<-obsEffort<-logEffort<-obsCatch<-catchUnit<-catchType<-
     latitudeVar<-longitudeVar<-spatialBin<-
