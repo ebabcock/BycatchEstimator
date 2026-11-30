@@ -113,7 +113,7 @@ bycatchFit<-function(
   trueCols = NULL,
   reportType = "html"
 ){
-
+  require(MuMIn) # temporary fix
   #unpack setup obj
   obsdat<-logdat<-yearVar<-obsEffort<-logEffort<-obsCatch<-catchUnit<-catchType<-
     latitudeVar<-longitudeVar<-spatialBin<-
