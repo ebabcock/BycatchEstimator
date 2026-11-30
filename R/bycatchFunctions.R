@@ -2403,6 +2403,7 @@ addR2<-function(dredgeTable,obsdatval,funcName) {
 #'
 #' @param modfits A list of fitted model objects
 #' @param modTypes A corresponding vector of the model types as specified in modelTry
+#' @import MuMIn
 #' @keywords internal
 getModelSummaryTable<-function(modfits,modTypes) {
   modSum<-data.frame(Model=modTypes,scale=NA,phi=NA,loglike=NA,df.resid=NA)
