@@ -113,6 +113,11 @@ bycatchFit<-function(
   trueCols = NULL,
   reportType = "html"
 ){
+  # MuMIn::dredge() resolves the "extra" statistics (e.g. "AICc") by looking
+  # up the function name on the search path rather than through the package's
+  # NAMESPACE imports, so MuMIn must be attached here or dredge() fails with
+  # "object 'AICc' of mode 'function' was not found".
+  library(MuMIn)
   #unpack setup obj
   obsdat<-logdat<-yearVar<-obsEffort<-logEffort<-obsCatch<-catchUnit<-catchType<-
     latitudeVar<-longitudeVar<-spatialBin<-
