@@ -81,6 +81,7 @@ loadOutputs<-function(baseDir = getwd(),
     }
   } else {
     allDesignResults<-NULL
+    allDesignResultsGroup<-NULL
     designObjList<-NULL
   }
   if(all(is.na(modelScenarios))) modelScenarios<-NULL
