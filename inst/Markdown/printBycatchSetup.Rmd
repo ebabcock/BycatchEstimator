@@ -121,7 +121,7 @@ if(nrow(temp)>0) {
 if(nrowstemp<=10)
    print(kbl(temp,format="pipe")) else  {
   # print(kbl(temp,format="simple")) else  {
-   print(kbl(slice_head(temp,n=10),format="simple")) 
+   print(kbl(slice_head(temp,n=10),format="pipe")) 
   cat("\n")
   cat(paste0("- plus ",nrowstemp-10," more rows."))   
   cat("\n")
@@ -137,7 +137,7 @@ if(nrow(temp)>0) {
 if(nrowstemp<=10)
   print(kbl(temp,format="pipe")) else  {
 # print(kbl(temp,format="simple")) else  {
-   print(kbl(slice_head(temp,n=10),format="simple")) 
+   print(kbl(slice_head(temp,n=10),format="pipe")) 
   cat("\n")
   cat(paste0("- plus ",nrowstemp-10," more rows."))   
   cat("\n")
