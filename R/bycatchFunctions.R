@@ -2058,6 +2058,14 @@ getPooling<-function(obsdatval,logdatval,minStrataUnit,designVars,
     if(is.factor(obsdatval$Year)) obsdatval$Year=as.numeric(as.character(obsdatval$Year))
     if(is.factor(logdatval$Year)) logdatval$Year=as.numeric(as.character(logdatval$Year))
   }
+  for(varval in designVars) {
+     if(varval!="Year") {
+       varlevels<-sort(unique(c(as.character(obsdatval[,varval]),
+                              as.character(logdatval[,varval]))))
+       obsdatval[,varval]=factor(obsdatval[,varval],levels=varlevels)
+       logdatval[,varval]=factor(logdatval[,varval],levels=varlevels)
+     }
+  }
   poolingSum<-logdatval %>% group_by_at(all_of(poolingVars)) %>%
     summarize(totalUnits=sum(.data$SampleUnits),totalEffort=sum(.data$Effort))
   x<-obsdatval %>%group_by_at(all_of(poolingVars)) %>%
