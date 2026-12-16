@@ -3,7 +3,6 @@
 .Rdata
 .httr-oauth
 .DS_Store
-
 docs
 OutputSimulated/2025-07-13_BycatchSetupSpecification.rds
 OutputSimulated/Simltdspcscatch/Setup files/SimltdspcscatchDataSummary.csv
@@ -21,3 +20,4 @@ figures/presenceplot-1.png
 BycatchEstimatorTests.csv
 BycatchEstimatorTests.xlsx
 /OutputExampleTrp
+OutputLLSIMBUM
