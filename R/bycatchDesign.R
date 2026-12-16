@@ -110,6 +110,12 @@ bycatchDesign <- function(
     pooledVar=rep(NA,length(designVars))
     adjacentNum=rep(NA,length(designVars))
   }
+  temp<-setdiff(select(obsdat,all_of(designVars)),select(logdat,all_of(designVars)))%>%
+    filter(!duplicated(.))
+  if(nrow(temp)>0) {
+    stop("Some strata are present in the observer data but not the logbook data.
+    Design-based methods will not work. Filter out strata without logbook effort.")
+  }
 
   #Set up directory for output
  #outDir<-paste0(baseDir, paste("/Output", runName))

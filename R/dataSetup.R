@@ -197,6 +197,7 @@ bycatchSetup <- function(
   tempRunName<-abbreviate(runName,minlength=10)
   outDir<-paste0(baseDir, paste0("/Output", tempRunName))
   if(!dir.exists(outDir)) dir.create(outDir)
+  print(paste("Results will be printed to",outDir))
 
   #Make R objects to store analysis
   strataSum<-list()
@@ -211,6 +212,7 @@ bycatchSetup <- function(
   for(run in 1:numSp) {
     shortName[run]<-paste0(abbreviate(common[run],minlength = 10),abbreviate(catchType[run],minlength = 5))
     dirname[[run]]<-paste0(outDir,"/",shortName[run],"/","Setup files/")
+    print(paste("Folder for",common[run],catchType[run],"is",shortName[run]))
     if(!dir.exists(dirname[[run]])) dir.create(dirname[[run]],recursive = TRUE)
 
       tempvars<-c(allVarNames,"Effort","Catch")

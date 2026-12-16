@@ -3093,3 +3093,26 @@ plot_catch_sampled <- function(obsdat,
 
   print(p)
 }
+
+
+#' Get Abbreviated run names and directory names
+#'
+#' @param runName Name of the run input in bycatchSetup
+#' @param common Common name of the species input in bycatchSetup
+#' @param catchType Catch type (e.g bycatch) input in bycatchSetup
+#' @param baseDir The base directory, defaults to the current working directory
+#'
+#' @returns Returns the abbreviated run name and directories where results will be stored.
+#' @export
+#'
+getAbbreviatedNames<-function(runName,common,catchType,baseDir=getwd()) {
+  tempRunName<-abbreviate(runName,minlength=10)
+  outDir<-paste0(baseDir, paste0("/Output", tempRunName))
+  shortName<-paste0(abbreviate(common,minlength = 10),
+                    abbreviate(catchType,minlength = 5))
+  dirName<-paste0(outDir,"/",shortName,"/")
+  list("Abbreviated run name"=unname(tempRunName),
+       "Abbreviated species and catch type name"=shortName,
+       "Output Directory"=dirName)
+}
+getAbbreviatedNames(runName="LLSIMBUMModel1",common="Blue marlin",catchType="catch")
