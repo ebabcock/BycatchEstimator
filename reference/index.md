@@ -12,6 +12,8 @@
   : Bycatch estimation using model-based estimators
 - [`bycatchSetup()`](https://ebabcock.github.io/BycatchEstimator/reference/bycatchSetup.md)
   : Bycatch estimation data setup
+- [`getAbbreviatedNames()`](https://ebabcock.github.io/BycatchEstimator/reference/getAbbreviatedNames.md)
+  : Get Abbreviated run names and directory names
 - [`loadOutputs()`](https://ebabcock.github.io/BycatchEstimator/reference/loadOutputs.md)
   : loadOutputs
 - [`logdatExample`](https://ebabcock.github.io/BycatchEstimator/reference/logdatExample.md)
