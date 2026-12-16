@@ -373,7 +373,7 @@ if("Year" %in%numericVariables) {
         }
       } else {
         print("Not all years have positive observations, skipping delta models")
-        modelFail[run,c("Delta-Lognormal","Delta-Gamma")]<-"data"
+        modelFail[run,colnames(modelFail) %in% c("Delta-Lognormal","Delta-Gamma")]<-"data"
         modPredVals[[run]][[modelTry[mod]]]<-NULL
         modIndexVals[[run]][[modelTry[mod]]]<-NULL
       }
@@ -530,12 +530,12 @@ if("Year" %in%numericVariables) {
         if(modelFail[run,modelTry[mod]]=="-") modelFail[run,modelTry[mod]]<-"fit"
       }
       if(length(which(modelFail[run,]=="-"))<1){
-       stop("No models were able to converge.")
+        warning("No models were able to converge.")
       } else {
         modelSummaryTable[[run]]<-getModelSummaryTable(modFits[[run]][modelFail[run,]=="-"],modelTry[modelFail[run,]=="-"])
       }
     }
-
+  if(length(which(modelFail[run,]=="-"))>=1)  {
     #Combine all predictions, except Binomial
     if(EstimateBycatch) {
       #if(is.factor(modPredVals[[run]][[1]]$Year))
@@ -560,7 +560,11 @@ if("Year" %in%numericVariables) {
         filter(!.data$Source=="Binomial",!.data$Source=="TMBbinonomial")
       allindex[[run]]$Valid<-ifelse(modelFail[run,match(allindex[[run]]$Source,dimnames(modelFail)[[2]])]=="-" ,1,0)
     }
-
+  }  else {
+    allmods[[run]]<-NULL
+    allmodsStrata[[run]]<-NULL
+    allindex[[run]]<-NULL
+}
     #Print the diagnostic tables
     #write.csv(residualTab[[run]],paste0(outVal,"residualDiagnostics.csv")) #being saved also as modelSummary.csv
     #write.csv(modelFail,paste0(outDir,"/modelFail.csv")) #exclude this output
@@ -730,6 +734,8 @@ if("Year" %in%numericVariables) {
 
   #Create report
   for(run in 1:numSp) {
+    mkd<-NULL
+    if(length(which(modelFail[run,]=="-"))>=1) {
     if(reportType == "html" || reportType == "both"){
 
       mkd<-tryCatch({
@@ -780,7 +786,6 @@ if("Year" %in%numericVariables) {
       }
     }
   }
-
   #Clean up: delete the figures/ directory after rendering
   if(!is.null(mkd)) {
     fig_dir <- file.path(dirname(mkd), "figures")
@@ -788,7 +793,7 @@ if("Year" %in%numericVariables) {
       unlink(fig_dir, recursive = TRUE)
     }
   }
-
+}
 
   #return(output)
 
